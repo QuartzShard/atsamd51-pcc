@@ -22,7 +22,7 @@ checksum = "0943a1a3f7f84d98565abd66e7a451cd189f2e6c7e925a4cd0f3d42b2e0021d8"
 dependencies = [
  "aes",
  "atsamd-hal-macros",
- "atsame51j",
+ "atsamd51p",
  "bitfield",
  "bitflags",
  "cipher",
@@ -67,10 +67,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "atsame51j"
+name = "atsamd51p"
 version = "0.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d496aeaf9906845b3145e8b4d2d6c90be5259a8ff5b1d1b4a73a032fd6f887a1"
+checksum = "12556e5e96dc6527acc472b8432cee241274a2278732b1068984df7a678984d3"
 dependencies = [
  "cortex-m",
  "critical-section",
