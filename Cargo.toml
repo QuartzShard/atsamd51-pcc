@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-atsamd-hal = { version = "0.22.2", features = ["dma", "samd51p"] }
+atsamd-hal = { git="https://github.com/QuartzShard/atsamd", branch="extra_i2c_pads", features = ["dma", "samd51p"] }
