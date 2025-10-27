@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 atsamd-hal = { version = "0.22.2", features = ["dma"], optional = true }
+mutually_exclusive_features = "0.1.0"
 
 [features]
 default = ["samd51p"]

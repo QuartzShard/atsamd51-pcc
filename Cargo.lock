@@ -70,6 +70,7 @@ name = "atsamd51-pcc"
 version = "0.1.0"
 dependencies = [
  "atsamd-hal",
+ "mutually_exclusive_features",
 ]
 
 [[package]]
@@ -363,6 +364,12 @@ dependencies = [
  "quote",
  "syn 1.0.109",
 ]
+
+[[package]]
+name = "mutually_exclusive_features"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e94e1e6445d314f972ff7395df2de295fe51b71821694f0b0e1e79c4f12c8577"
 
 [[package]]
 name = "nb"
