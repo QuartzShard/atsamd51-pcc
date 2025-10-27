@@ -22,7 +22,13 @@ checksum = "0943a1a3f7f84d98565abd66e7a451cd189f2e6c7e925a4cd0f3d42b2e0021d8"
 dependencies = [
  "aes",
  "atsamd-hal-macros",
+ "atsamd51g",
+ "atsamd51j",
+ "atsamd51n",
  "atsamd51p",
+ "atsame51g",
+ "atsame51j",
+ "atsame51n",
  "bitfield",
  "bitflags",
  "cipher",
@@ -67,10 +73,76 @@ dependencies = [
 ]
 
 [[package]]
+name = "atsamd51g"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "167625584d95a2ec51a4bd57474168d2f695bff775b0b0b942cd5dbc7f361bd6"
+dependencies = [
+ "cortex-m",
+ "critical-section",
+ "vcell",
+]
+
+[[package]]
+name = "atsamd51j"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "92ab7e107d868d11815375ae1bc3d3370be42c1c7ac984d13bb1ab3037836343"
+dependencies = [
+ "cortex-m",
+ "critical-section",
+ "vcell",
+]
+
+[[package]]
+name = "atsamd51n"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e3342397fbd189b931a56dd06333ada4dfb532a775a1afa8dd8a9046afd87aa3"
+dependencies = [
+ "cortex-m",
+ "critical-section",
+ "vcell",
+]
+
+[[package]]
 name = "atsamd51p"
 version = "0.14.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12556e5e96dc6527acc472b8432cee241274a2278732b1068984df7a678984d3"
+dependencies = [
+ "cortex-m",
+ "critical-section",
+ "vcell",
+]
+
+[[package]]
+name = "atsame51g"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e3ab0950b71e75725315a989ef4c775c9923c3d849f4effe0c71aaccc8ce6c0"
+dependencies = [
+ "cortex-m",
+ "critical-section",
+ "vcell",
+]
+
+[[package]]
+name = "atsame51j"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d496aeaf9906845b3145e8b4d2d6c90be5259a8ff5b1d1b4a73a032fd6f887a1"
+dependencies = [
+ "cortex-m",
+ "critical-section",
+ "vcell",
+]
+
+[[package]]
+name = "atsame51n"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29cd61ea3b04f7abb76ddd28c67abab6f30fea68ec0d37c023205438f564a0f5"
 dependencies = [
  "cortex-m",
  "critical-section",

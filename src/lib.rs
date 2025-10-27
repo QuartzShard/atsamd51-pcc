@@ -8,6 +8,53 @@ use atsamd_hal::{
 	pac,
 };
 
+
+/// Macro to enforce mutual exclusivity of chip features
+macro_rules! exactly_one_chip_feature {
+    ($($feature:literal),+ $(,)?) => {
+        // Ensure at least one feature is selected
+        #[cfg(not(any($(feature = $feature),+)))]
+        compile_error!(concat!(
+            "You must select exactly one chip feature: ",
+            $(stringify!($feature), ", "),+
+        ));
+
+        // Generate all pairwise mutual exclusivity checks
+        exactly_one_chip_feature!(@pairwise [] [$($feature),+]);
+    };
+    
+    // Base case: no more features to check
+    (@pairwise [$($checked:literal),*] []) => {};
+    
+    // Recursive case: check current feature against all remaining
+    (@pairwise [$($checked:literal),*] [$current:literal $(, $rest:literal)*]) => {
+        $(
+            #[cfg(all(feature = $current, feature = $rest))]
+            compile_error!(concat!(
+                "Multiple chip features selected: '",
+                $current,
+                "' and '",
+                $rest,
+                "' - only one is allowed"
+            ));
+        )*
+        
+        // Continue with remaining features
+        exactly_one_chip_feature!(@pairwise [$($checked,)* $current] [$($rest),*]);
+    };
+}
+
+exactly_one_chip_feature!(
+    "samd51g",
+    "samd51j",
+    "samd51n",
+    "samd51p",
+    "same51g",
+    "same51j",
+    "same51n",
+);
+
+
 // Marks valid Ptr sizes
 pub trait ReadSize: seal::Sealed {
 	type PtrSize: dmac::Beat;

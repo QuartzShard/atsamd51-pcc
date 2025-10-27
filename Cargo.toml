@@ -4,4 +4,15 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-atsamd-hal = { version = "0.22.2", features = ["dma", "samd51p"] }
+atsamd-hal = { version = "0.22.2", features = ["dma"], optional = true }
+
+[features]
+default = ["samd51p"]
+# Chip features - users must select exactly one
+samd51g = ["atsamd-hal", "atsamd-hal/samd51g"]
+samd51j = ["atsamd-hal", "atsamd-hal/samd51j"]
+samd51n = ["atsamd-hal", "atsamd-hal/samd51n"]
+samd51p = ["atsamd-hal", "atsamd-hal/samd51p"]
+same51g = ["atsamd-hal", "atsamd-hal/same51g"]
+same51j = ["atsamd-hal", "atsamd-hal/same51j"]
+same51n = ["atsamd-hal", "atsamd-hal/same51n"]
