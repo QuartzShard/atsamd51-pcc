@@ -1,6 +1,9 @@
 #![no_std]
 use core::marker::PhantomData;
 
+#[cfg(feature="adafruit-branch")]
+use atsamd_hal_git as atsamd_hal;
+
 use atsamd_hal::{
 	clock::v2::{apb::ApbClk, types as token},
 	dmac,
@@ -18,6 +21,7 @@ mutually_exclusive_features::exactly_one_of!(
     "same51g",
     "same51j",
     "same51n",
+    "adafruit-branch"
 );
 
 
