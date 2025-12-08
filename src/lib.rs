@@ -39,7 +39,7 @@ impl ReadSize for EightBit1data {
 	type PtrSize = u8;
 
 	fn configure(pcc: &pac::Pcc) {
-		pcc.mr().write(|w| {
+		pcc.mr().modify(|_, w| {
 			w // Settings
 				.isize()
 				._8bits()
@@ -63,7 +63,7 @@ impl ReadSize for TenBit1data {
 	type PtrSize = u16;
 
 	fn configure(pcc: &pac::Pcc) {
-		pcc.mr().write(|w| {
+		pcc.mr().modify(|_, w| {
 			w // Settings
 				.isize()
 				._10bits()
@@ -86,7 +86,7 @@ impl ReadSize for EightBit2data {
 	type PtrSize = u16;
 
 	fn configure(pcc: &pac::Pcc) {
-		pcc.mr().write(|w| {
+		pcc.mr().modify(|_, w| {
 			w // Settings
 				.isize()
 				._8bits()
@@ -110,7 +110,7 @@ impl ReadSize for TenBit2data {
 	type PtrSize = u32;
 
 	fn configure(pcc: &pac::Pcc) {
-		pcc.mr().write(|w| {
+		pcc.mr().modify(|_, w| {
 			w // Settings
 				.isize()
 				._10bits()
@@ -133,7 +133,7 @@ impl ReadSize for EightBit4data {
 	type PtrSize = u32;
 
 	fn configure(pcc: &pac::Pcc) {
-		pcc.mr().write(|w| {
+		pcc.mr().modify(|_, w| {
 			w // Settings
 				.isize()
 				._8bits()
@@ -221,7 +221,7 @@ impl<R: ReadSize> Pcc<R> {
 		//pb15: PccPin<PB15>,
 		pcc_clk: ApbClk<token::Pcc>,
 	) -> Self {
-		// Configure PCC for 8-bit RGB888 mode
+		// Configure PCC for 8-bit RGB888 mode. Reset at this point
 		pcc.idr().write(|w| {
 			w // Interrupt masks
 				.drdy()
@@ -233,7 +233,7 @@ impl<R: ReadSize> Pcc<R> {
 		R::configure(&pcc);
 
 		// Enable the peripheral
-		pcc.mr().write(|w| w.pcen().set_bit());
+		pcc.mr().modify(|_, w| w.pcen().set_bit());
 
 		Self {
 			pcc,
@@ -258,13 +258,15 @@ impl<R: ReadSize> Pcc<R> {
 	}
 
 	/// Exposes the pac object for register access. Behave yourself, don't enable it
+    /// WARNING: using pcc.reg().write() will reset the entire register! You probably want
+    /// pcc.reg().modify()
 	pub fn configure<F>(&self, f: F)
 	where
 		F: FnOnce(&pac::Pcc),
 	{
-		self.pcc.mr().write(|w| w.pcen().clear_bit());
+		self.pcc.mr().modify(|_, w| w.pcen().clear_bit());
 		f(&self.pcc);
-		self.pcc.mr().write(|w| w.pcen().set_bit());
+		self.pcc.mr().modify(|_, w| w.pcen().set_bit());
 	}
 
 	/// Wait for DRDY and return the RDATA Register. Interpretation is conf dependant
