@@ -1,9 +1,6 @@
 #![no_std]
 use core::marker::PhantomData;
 
-#[cfg(feature="adafruit-branch")]
-use atsamd_hal_git as atsamd_hal;
-
 use atsamd_hal::{
 	clock::v2::{apb::ApbClk, types as token},
 	dmac,
@@ -11,19 +8,9 @@ use atsamd_hal::{
 	pac,
 };
 
-
-
 mutually_exclusive_features::exactly_one_of!(
-    "samd51g",
-    "samd51j",
-    "samd51n",
-    "samd51p",
-    "same51g",
-    "same51j",
-    "same51n",
-    "adafruit-branch"
+	"samd51g", "samd51j", "samd51n", "samd51p", "same51g", "same51j", "same51n",
 );
-
 
 // Marks valid Ptr sizes
 pub trait ReadSize: seal::Sealed {
@@ -165,38 +152,38 @@ impl<I> ReadablePin for Pin<I, AlternateK>
 where
 	I: atsamd_hal::gpio::PinId,
 {
-    #[inline]
+	#[inline]
 	fn is_high(&self) -> bool {
 		let port = unsafe { &(*pac::Port::steal()) };
 		let group = I::DYN.group as usize;
 		let pin = I::DYN.num;
 		(port.group(group).in_().read().bits() & (1 << pin)) != 0
 	}
-    
-    #[inline]
+
+	#[inline]
 	fn is_low(&self) -> bool {
 		!self.is_high()
 	}
 }
 type PccPin<P> = Pin<P, AlternateK>;
 pub struct Pcc<R: ReadSize> {
-	pcc:        pac::Pcc,
+	pcc: pac::Pcc,
 	_apb_token: ApbClk<token::Pcc>,
 
-	// Pins are managed by hardware, so they're "unused" in the code. 
-    // We still want to own them though
+	// Pins are managed by hardware, so they're "unused" in the code.
+	// We still want to own them though
 	// Clock & Sync
-	sync:      Option<SyncPins>,
-	_clk:      PccPin<PA14>,
+	sync: Option<SyncPins>,
+	_clk: PccPin<PA14>,
 	// Byte capture
-	_dpin_0:   PccPin<PA16>,
-	_dpin_1:   PccPin<PA17>,
-	_dpin_2:   PccPin<PA18>,
-	_dpin_3:   PccPin<PA19>,
-	_dpin_4:   PccPin<PA20>,
-	_dpin_5:   PccPin<PA21>,
-	_dpin_6:   PccPin<PA22>,
-	_dpin_7:   PccPin<PA23>,
+	_dpin_0: PccPin<PA16>,
+	_dpin_1: PccPin<PA17>,
+	_dpin_2: PccPin<PA18>,
+	_dpin_3: PccPin<PA19>,
+	_dpin_4: PccPin<PA20>,
+	_dpin_5: PccPin<PA21>,
+	_dpin_6: PccPin<PA22>,
+	_dpin_7: PccPin<PA23>,
 	// 10 bit mode
 	//_dpin_8: PccPin<PB14>,
 	//_dpin_9: PccPin<PB15>,
@@ -258,8 +245,8 @@ impl<R: ReadSize> Pcc<R> {
 	}
 
 	/// Exposes the pac object for register access. Behave yourself, don't enable it
-    /// WARNING: using pcc.reg().write() will reset the entire register! You probably want
-    /// pcc.reg().modify()
+	/// WARNING: using pcc.reg().write() will reset the entire register! You probably want
+	/// pcc.reg().modify()
 	pub fn configure<F>(&self, f: F)
 	where
 		F: FnOnce(&pac::Pcc),
@@ -301,7 +288,7 @@ impl<R: ReadSize> Pcc<R> {
 	}
 }
 
-// Allow a PCC to be used as a DMAC source. 
+// Allow a PCC to be used as a DMAC source.
 // TODO: Refactor this to the PCC owns the transfer, not the other way around.
 unsafe impl<R: ReadSize> dmac::Buffer for Pcc<R> {
 	type Beat = R::PtrSize;
@@ -316,7 +303,7 @@ unsafe impl<R: ReadSize> dmac::Buffer for Pcc<R> {
 
 	fn buffer_len(&self) -> usize {
 		1
-    }
+	}
 }
 
 mod seal {

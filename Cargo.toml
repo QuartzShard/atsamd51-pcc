@@ -4,13 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-atsamd-hal = { version = "0.22.2", features = ["dma"], optional = true }
-atsamd-hal-git = { package = "atsamd-hal", git="https://github.com/QuartzShard/atsamd", branch="extra_i2c_pads", optional = true, features = ["samd51p", "samd51p-rt", "dma", "defmt"] }
+atsamd-hal = { version = "0.23.3", features = ["dma"], optional = true }
 mutually_exclusive_features = "0.1.0"
 
 [features]
 default = ["samd51p"]
-adafruit-branch = ["atsamd-hal-git"]
 # Chip features - users must select exactly one
 samd51g = ["atsamd-hal", "atsamd-hal/samd51g"]
 samd51j = ["atsamd-hal", "atsamd-hal/samd51j"]
